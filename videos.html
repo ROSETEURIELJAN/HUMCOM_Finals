@@ -3,28 +3,127 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Watch and learn">
+  <meta name="description" content="Bayan Park Hub: a community site for keeping East Bayan Park, Aurora Hill, Baguio clean.">
   <title>Videos | Bayan Park Hub</title>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to main content</a>
-  <header>
+  <!-- Shared header: same on every page -->
+  <header class="site-header">
     <a class="brand" href="index.html">Bayan Park Hub</a>
-    <button id="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
-    <nav id="site-nav" aria-label="Main navigation"><ul><li><a href="index.html">Home</a></li><li><a href="about-park.html">About the Park</a></li><li><a href="problem.html">The Problem</a></li><li><a href="sdg-11.html">SDG 11 Connection</a></li><li><a href="solution.html">Our IT Solution</a></li><li><a href="cleanup-events.html">Cleanup Events</a></li><li><a href="volunteer.html">Volunteer</a></li><li><a href="segregation-guide.html">Segregation Guide</a></li><li><a href="report-issue.html">Report an Issue</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="videos.html" aria-current="page">Videos</a></li><li><a href="stories.html">Community Stories</a></li><li><a href="resources.html">Resources</a></li><li><a href="accessibility.html">Accessibility</a></li><li><a href="references.html">References</a></li></ul></nav>
+    <button class="menu-btn" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <div class="text-size" role="group" aria-label="Text size">
+      <button type="button" id="text-smaller" aria-label="Make text smaller">A-</button>
+      <button type="button" id="text-larger" aria-label="Make text larger">A+</button>
+    </div>
+    <nav aria-label="Main navigation">
+      <ul id="site-nav" class="nav-list">
+        <li><a href="index.html">Home</a></li>
+        <li>
+          <details class="menu-group">
+            <summary>The Project</summary>
+            <ul class="submenu">
+              <li><a href="about-park.html">About the Park</a></li>
+              <li><a href="problem.html">The Problem</a></li>
+              <li><a href="sdg-11.html">SDG 11 Link</a></li>
+              <li><a href="solution.html">Our Solution</a></li>
+            </ul>
+          </details>
+        </li>
+        <li>
+          <details class="menu-group">
+            <summary>Learn</summary>
+            <ul class="submenu">
+              <li><a href="segregation-guide.html">Waste Guide</a></li>
+              <li><a href="faq.html">FAQ</a></li>
+              <li><a href="resources.html">Resources</a></li>
+              <li><a href="accessibility.html">Accessibility</a></li>
+              <li><a href="references.html">References</a></li>
+            </ul>
+          </details>
+        </li>
+        <li>
+          <details class="menu-group">
+            <summary>Take Action</summary>
+            <ul class="submenu">
+              <li><a href="report-issue.html">Report an Issue</a></li>
+              <li><a href="cleanup-events.html">Cleanup Events</a></li>
+              <li><a href="volunteer.html">Volunteer</a></li>
+            </ul>
+          </details>
+        </li>
+        <li>
+          <details class="menu-group">
+            <summary class="has-current">Media</summary>
+            <ul class="submenu">
+              <li><a href="gallery.html">Gallery</a></li>
+              <li><a href="videos.html" aria-current="page">Videos</a></li>
+              <li><a href="stories.html">Community Stories</a></li>
+            </ul>
+          </details>
+        </li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
   </header>
   <main id="main">
-    <h1>Watch and learn</h1>
-    <section>
-      <h2>TODO: section title</h2>
-      <p>TODO: write the content for this page (see your Project Design Plan).</p>
+    <section class="hero">
+      <h1>Videos</h1>
+      <p class="lead">Short videos on waste and park care. Add captions where possible.</p>
+    </section>
+    <section class="block">
+      <h2>Watch</h2>
+      <div class="grid">
+      <figure>
+        <video controls preload="metadata" width="640">
+          <source src="videos/video1.mp4" type="video/mp4">
+          <p>Your browser cannot play this video.</p>
+        </video>
+        <figcaption>Video 1: short description. <span class="credit">Credit: add creator, source, license.</span></figcaption>
+      </figure>
+      <figure>
+        <video controls preload="metadata" width="640">
+          <source src="videos/video2.mp4" type="video/mp4">
+          <p>Your browser cannot play this video.</p>
+        </video>
+        <figcaption>Video 2: short description. <span class="credit">Credit: add creator, source, license.</span></figcaption>
+      </figure>
+      <figure>
+        <video controls preload="metadata" width="640">
+          <source src="videos/video3.mp4" type="video/mp4">
+          <p>Your browser cannot play this video.</p>
+        </video>
+        <figcaption>Video 3: short description. <span class="credit">Credit: add creator, source, license.</span></figcaption>
+      </figure>
+      <figure>
+        <video controls preload="metadata" width="640">
+          <source src="videos/video4.mp4" type="video/mp4">
+          <p>Your browser cannot play this video.</p>
+        </video>
+        <figcaption>Video 4: short description. <span class="credit">Credit: add creator, source, license.</span></figcaption>
+      </figure>
+      <figure>
+        <video controls preload="metadata" width="640">
+          <source src="videos/video5.mp4" type="video/mp4">
+          <p>Your browser cannot play this video.</p>
+        </video>
+        <figcaption>Video 5: short description. <span class="credit">Credit: add creator, source, license.</span></figcaption>
+      </figure>
+      </div>
+    </section>
+    <section class="block">
+      <h2>More videos (external)</h2>
+      <ul>
+        <li><a href="https://www.youtube.com/" target="_blank" rel="noopener">External video 1 (opens in a new tab)</a></li>
+      </ul>
     </section>
   </main>
-  <footer>
-    <p>&copy; 2026 Bayan Park Hub. Student project, University of Baguio HUMCOM1.</p>
-    <p>SDG 11: Sustainable Cities and Communities. <a href="references.html">References</a></p>
+  <!-- Shared footer -->
+  <footer class="site-footer">
+    <p>Bayan Park Hub is a student project for HCI, University of Baguio. Supports UN SDG 11: Sustainable Cities and Communities.</p>
+    <p><a href="references.html">References</a> | <a href="accessibility.html">Accessibility</a> | <a href="contact.html">Contact</a></p>
   </footer>
-  <script src="js/script.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>

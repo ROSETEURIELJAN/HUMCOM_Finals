@@ -1,0 +1,148 @@
+/* =========================================================
+   Bayan Park Hub: shared stylesheet
+   Sections: 1 Tokens | 2 Base | 3 Header and nav | 4 Layout
+             5 Components | 6 Forms | 7 Footer | 8 Responsive
+   ========================================================= */
+
+/* 1. Design tokens (colors documented in the Project Design Plan)
+   Pine #1F4D3A, Mist #F2F6F4, Ink #17211C, Amber #FFC857, Rust #8A2D12 */
+:root {
+  --pine: #1F4D3A;
+  --pine-dark: #123325;
+  --mist: #F2F6F4;
+  --ink: #17211C;
+  --amber: #FFC857;
+  --rust: #8A2D12;
+  --line: #C9D6D0;
+  --shadow: 0 2px 8px rgba(23, 33, 28, 0.15);
+  --speed: 0.2s;
+}
+
+/* 2. Base */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--mist);
+}
+h1, h2, h3, .brand, .btn, nav a, summary, label, legend, th, .text-size button {
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+}
+h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; margin: 0 0 0.5rem; }
+h2 { font-size: 1.6rem; margin-top: 0; }
+a { color: var(--pine); }
+img, video { max-width: 100%; height: auto; display: block; }
+figure { margin: 0; }
+figcaption { font-size: 0.9rem; margin-top: 0.4rem; }
+.credit { color: #4A5A52; }
+
+/* Visible keyboard focus on every interactive element */
+:focus-visible { outline: 3px solid var(--rust); outline-offset: 2px; }
+
+.skip {
+  position: absolute; left: -999px; top: 0; z-index: 20;
+  background: var(--amber); color: var(--ink); padding: 0.5rem 1rem;
+}
+.skip:focus { left: 0; }
+
+/* 3. Header and navigation */
+.site-header {
+  background: linear-gradient(90deg, var(--pine-dark), var(--pine));
+  display: flex; flex-wrap: wrap; align-items: center;
+  justify-content: space-between; gap: 0.5rem;
+  padding: 0.5rem 1rem; position: relative; z-index: 5;
+}
+.brand { color: #fff; font-weight: 700; font-size: 1.25rem; text-decoration: none; }
+.text-size button, .menu-btn {
+  background: var(--amber); color: var(--ink); border: 0; border-radius: 4px;
+  padding: 0.45rem 0.8rem; font-size: 1rem; font-weight: 600; cursor: pointer;
+  transition: background var(--speed), transform var(--speed);
+}
+.text-size button:hover, .menu-btn:hover { background: #fff; }
+.text-size button:active { transform: scale(0.95); }
+.menu-btn { display: none; }
+
+.nav-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem; }
+.nav-list > li { position: relative; }
+nav a, summary {
+  color: #fff; text-decoration: none; padding: 0.55rem 0.8rem; display: block;
+  font-size: 0.95rem; cursor: pointer; border-radius: 4px;
+  transition: background var(--speed);
+}
+nav a:hover, summary:hover { background: rgba(255, 255, 255, 0.18); }
+summary { list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: " \25BE"; }
+nav a[aria-current="page"] { background: #fff; color: var(--pine); font-weight: 700; }
+summary.has-current { box-shadow: inset 0 -3px 0 var(--amber); }
+.submenu {
+  list-style: none; margin: 0; padding: 0.25rem; min-width: 13rem;
+  position: absolute; top: 100%; left: 0; background: var(--pine-dark);
+  border-radius: 0 0 6px 6px; box-shadow: var(--shadow);
+}
+
+/* 4. Layout */
+main { max-width: 70rem; margin: 0 auto; padding: 1rem; }
+.hero { padding: 2.5rem 0 1rem; max-width: 44rem; }
+.lead { font-size: 1.2rem; }
+.block {
+  background: #fff; border: 1px solid var(--line); border-radius: 6px;
+  padding: 1.5rem; margin: 1.25rem 0; box-shadow: var(--shadow);
+}
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; }
+.cards { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; }
+
+/* 5. Components */
+.cards li {
+  border: 1px solid var(--line); padding: 1rem; border-radius: 6px;
+  transition: box-shadow var(--speed), transform var(--speed);
+}
+.cards li:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+.cards h3 { margin-top: 0; }
+.btn {
+  display: inline-block; background: var(--pine); color: #fff; padding: 0.7rem 1.2rem;
+  border: 2px solid var(--pine); border-radius: 4px; text-decoration: none;
+  font-size: 1rem; font-weight: 600; cursor: pointer;
+  transition: background var(--speed), color var(--speed), box-shadow var(--speed);
+}
+.btn.alt { background: #fff; color: var(--pine); }
+.btn:hover { background: var(--ink); border-color: var(--ink); color: #fff; box-shadow: var(--shadow); }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+caption { text-align: left; font-weight: 700; padding-bottom: 0.5rem; }
+th, td { border: 1px solid var(--line); padding: 0.6rem; text-align: left; }
+thead th { background: var(--pine); color: #fff; }
+main details { border: 1px solid var(--line); padding: 0.75rem; margin-bottom: 0.5rem; border-radius: 4px; }
+main summary { color: var(--ink); padding: 0; font-size: 1rem; font-weight: 600; }
+main summary:hover { background: none; }
+main summary::after { content: ""; }
+
+/* 6. Forms */
+.field { margin-bottom: 1rem; }
+label, legend { font-weight: 600; display: block; margin-bottom: 0.25rem; }
+fieldset label { font-weight: 400; display: block; }
+input[type=text], select, textarea {
+  width: 100%; max-width: 34rem; padding: 0.6rem; font: inherit;
+  border: 2px solid #5C6B63; border-radius: 4px;
+}
+input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--rust); }
+.error { color: var(--rust); margin: 0.25rem 0 0; min-height: 1.2em; }
+.ok { color: var(--pine); font-weight: 700; }
+
+/* 7. Footer */
+.site-footer { background: var(--ink); color: #fff; padding: 1.5rem 1rem; text-align: center; margin-top: 2rem; }
+.site-footer a { color: var(--amber); }
+
+/* 8. Responsive: collapse the menu below 60rem */
+@media (max-width: 60rem) {
+  .menu-btn { display: block; }
+  nav { width: 100%; }
+  .nav-list { display: none; flex-direction: column; }
+  .nav-list.open { display: flex; }
+  .submenu { position: static; box-shadow: none; background: transparent; padding-left: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

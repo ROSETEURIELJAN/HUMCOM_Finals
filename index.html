@@ -3,28 +3,97 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Keeping East Bayan Park clean, together">
+  <meta name="description" content="Bayan Park Hub: a community site for keeping East Bayan Park, Aurora Hill, Baguio clean.">
   <title>Home | Bayan Park Hub</title>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to main content</a>
-  <header>
+  <!-- Shared header: same on every page -->
+  <header class="site-header">
     <a class="brand" href="index.html">Bayan Park Hub</a>
-    <button id="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
-    <nav id="site-nav" aria-label="Main navigation"><ul><li><a href="index.html" aria-current="page">Home</a></li><li><a href="about-park.html">About the Park</a></li><li><a href="problem.html">The Problem</a></li><li><a href="sdg-11.html">SDG 11 Connection</a></li><li><a href="solution.html">Our IT Solution</a></li><li><a href="cleanup-events.html">Cleanup Events</a></li><li><a href="volunteer.html">Volunteer</a></li><li><a href="segregation-guide.html">Segregation Guide</a></li><li><a href="report-issue.html">Report an Issue</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="videos.html">Videos</a></li><li><a href="stories.html">Community Stories</a></li><li><a href="resources.html">Resources</a></li><li><a href="accessibility.html">Accessibility</a></li><li><a href="references.html">References</a></li></ul></nav>
+    <button class="menu-btn" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <div class="text-size" role="group" aria-label="Text size">
+      <button type="button" id="text-smaller" aria-label="Make text smaller">A-</button>
+      <button type="button" id="text-larger" aria-label="Make text larger">A+</button>
+    </div>
+    <nav aria-label="Main navigation">
+      <ul id="site-nav" class="nav-list">
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li>
+          <details class="menu-group">
+            <summary>The Project</summary>
+            <ul class="submenu">
+              <li><a href="about-park.html">About the Park</a></li>
+              <li><a href="problem.html">The Problem</a></li>
+              <li><a href="sdg-11.html">SDG 11 Link</a></li>
+              <li><a href="solution.html">Our Solution</a></li>
+            </ul>
+          </details>
+        </li>
+        <li>
+          <details class="menu-group">
+            <summary>Learn</summary>
+            <ul class="submenu">
+              <li><a href="segregation-guide.html">Waste Guide</a></li>
+              <li><a href="faq.html">FAQ</a></li>
+              <li><a href="resources.html">Resources</a></li>
+              <li><a href="accessibility.html">Accessibility</a></li>
+              <li><a href="references.html">References</a></li>
+            </ul>
+          </details>
+        </li>
+        <li>
+          <details class="menu-group">
+            <summary>Take Action</summary>
+            <ul class="submenu">
+              <li><a href="report-issue.html">Report an Issue</a></li>
+              <li><a href="cleanup-events.html">Cleanup Events</a></li>
+              <li><a href="volunteer.html">Volunteer</a></li>
+            </ul>
+          </details>
+        </li>
+        <li>
+          <details class="menu-group">
+            <summary>Media</summary>
+            <ul class="submenu">
+              <li><a href="gallery.html">Gallery</a></li>
+              <li><a href="videos.html">Videos</a></li>
+              <li><a href="stories.html">Community Stories</a></li>
+            </ul>
+          </details>
+        </li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
   </header>
   <main id="main">
-    <h1>Keeping East Bayan Park clean, together</h1>
-    <section>
-      <h2>TODO: section title</h2>
-      <p>TODO: write the content for this page (see your Project Design Plan).</p>
+    <section class="hero">
+      <h1>Keep East Bayan Park clean, together.</h1>
+      <p class="lead">Report trash, learn how to segregate, and join a cleanup in Aurora Hill, Baguio.</p>
+      <p><a class="btn" href="report-issue.html">Report an issue</a> <a class="btn alt" href="cleanup-events.html">Find a cleanup</a></p>
+    </section>
+    <section class="block">
+      <h2>What you can do here</h2>
+      <ul class="cards">
+        <li><h3>Report</h3><p>Tell the barangay about overflowing bins or dumped waste.</p><a href="report-issue.html">Open the report form</a></li>
+        <li><h3>Learn</h3><p>See which waste goes in which bin.</p><a href="segregation-guide.html">Read the waste guide</a></li>
+        <li><h3>Join</h3><p>Sign up for the next volunteer cleanup.</p><a href="volunteer.html">Volunteer now</a></li>
+      </ul>
+    </section>
+    <section class="block">
+      <h2>The park today</h2>
+      <figure>
+        <img src="images/photo1.svg" alt="Visitors walking along a path in East Bayan Park" width="600" height="400" loading="lazy">
+        <figcaption>East Bayan Park, Aurora Hill, Baguio. <span class="credit">Photo credit: replace with your own photo or add the photographer, source, and license.</span></figcaption>
+      </figure>
     </section>
   </main>
-  <footer>
-    <p>&copy; 2026 Bayan Park Hub. Student project, University of Baguio HUMCOM1.</p>
-    <p>SDG 11: Sustainable Cities and Communities. <a href="references.html">References</a></p>
+  <!-- Shared footer -->
+  <footer class="site-footer">
+    <p>Bayan Park Hub is a student project for HCI, University of Baguio. Supports UN SDG 11: Sustainable Cities and Communities.</p>
+    <p><a href="references.html">References</a> | <a href="accessibility.html">Accessibility</a> | <a href="contact.html">Contact</a></p>
   </footer>
-  <script src="js/script.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>
